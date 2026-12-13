@@ -2,8 +2,8 @@
 
 Code for the InnerAtom series testing whether the neurons of large language models are clean enough to be units of analysis.
 
-- **Part 1:** [LLMs Are Not Already Clean, Part 1](https://inneratom.pages.dev/posts/llms-are-not-already-clean/), [doi:10.5281/zenodo.24541803](https://doi.org/10.5281/zenodo.24541803)
-- **Part 2:** [LLMs Are Not Already Clean, Part 2](https://inneratom.pages.dev/posts/llms-are-not-already-clean-part-2/), [doi:10.5281/zenodo.24544105](https://doi.org/10.5281/zenodo.24544105)
+- **Part 1:** [LLMs Are Not Already Clean, Part 1](https://inneratom.ai/posts/llms-are-not-already-clean/), [doi:10.5281/zenodo.24541803](https://doi.org/10.5281/zenodo.24541803)
+- **Part 2:** [LLMs Are Not Already Clean, Part 2](https://inneratom.ai/posts/llms-are-not-already-clean-part-2/), [doi:10.5281/zenodo.24544105](https://doi.org/10.5281/zenodo.24544105)
 
 ## Part 1: `replicate_paper1.py`
 
@@ -43,12 +43,27 @@ python replicate_paper1.py --smoke --out smoke_out     # quick CPU check
 
 The file’s docstring has the full run list, including `router-pass` and `score-units`.
 
+## Part 2: the labels, a scorer, and the procedure
+
+The `part2/` folder holds the labels behind Part 2. Each record pairs a label with the 20 contexts it was written from, so you can rescore the paper or inspect any label without making a new model call.
+
+- **Labels** (`part2/labels_*.jsonl.gz`, gzipped JSON Lines): every labelled set of every study in the paper. A record gives the model, neuron, pole, layer and depth third, and the contexts exactly as shown, each with its OpenWebText document and position. It also gives the prompt's sha256, the labeller's raw structured output, the valid and re-asked flags, and the category under the registered rules. The detection calls, the judge's verdicts and the second-look calls are in `part2/detection.jsonl.gz`, `part2/judgements.jsonl.gz` and `part2/second_look.jsonl.gz`.
+- **Scorer** (`part2/score_part2.py`, Python with numpy only): recomputes the paper's headline numbers, Tables 1 to 5 and 7, and the cut-depth test of Section 4 from those files. The cut-depth test's own scorer, `part2/score_cutdepth.py`, prints all of that test's readings. It prints each number beside the paper's value and runs in under a minute on a CPU:
+
+  ```
+  python3 part2/score_part2.py
+  ```
+
+- **Procedure** (`part2/PROCEDURE.md`): how the labels were made, with the frozen prompts and schemas (`part2/prompts/`), the workflow-script generator (`part2/make_workflow.py`), the validation and re-ask rule, and the tool-use check. Every call ran as an isolated Claude Code workflow agent (Claude Code 2.1.330, Claude Opus 5.5 at medium effort). Claude Code's agent feature changes between versions, so relabelling today may give different labels. That is why the labels themselves are the primary artifact.
+- **Activations and context draws** (`part2/replicate_paper2.py`): recomputes the activations, strong sets, context draws and prompts from public model weights and OpenWebText. This needs a GPU, and the script's docstring lists the stages and requirements. Its `call` stage sends the prompts through the Anthropic Messages API. That stage is an optional approximation, not the study's method, and it has not been validated against the study's labels.
+
+
 ## Citation
 
 > InnerAtom. “LLMs Are Not Already Clean, Part 1.” Preprint, Zenodo, 2026. doi:10.5281/zenodo.24541803
+>
+> InnerAtom. “LLMs Are Not Already Clean, Part 2.” Preprint, Zenodo, 2026. doi:10.5281/zenodo.24544105
 
 ## License
 
 The code is released under the MIT License (see `LICENSE`). The papers are licensed CC BY 4.0.
-
-

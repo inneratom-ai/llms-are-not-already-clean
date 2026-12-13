@@ -1,0 +1,7 @@
+Do not use any tool except the structured output tool; everything you need is below.
+
+Below is a description of what makes one hidden unit of a language model fire, followed by numbered pairs of short text excerpts. In each pair, both excerpts have one token marked [[like this]]. In exactly one excerpt of each pair, the unit fires strongly on the marked token; in the other it stays quiet. The symbol ⏎ stands for a line break. Excerpts are cut from longer texts and may start or end mid-word. Judge each pair on its own.
+
+For each pair, use the description to decide in which excerpt, A or B, the unit fires on the marked token. Answer for every pair, even when unsure.
+
+Return call_id copied exactly, and choices: one letter, "A" or "B", per pair, in the order given.

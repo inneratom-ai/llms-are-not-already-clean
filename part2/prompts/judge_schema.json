@@ -1,0 +1,19 @@
+{
+ "type": "object",
+ "properties": {
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "pair_id": {"type": "string"},
+     "verdict": {"type": "string", "enum": ["same", "subcase", "related_distinct", "unrelated"]}
+    },
+    "required": ["pair_id", "verdict"],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": ["items"],
+ "additionalProperties": false
+}

@@ -1,0 +1,19 @@
+{
+ "type": "object",
+ "properties": {
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "call_id": {"type": "string"},
+     "choices": {"type": "array", "items": {"type": "string", "enum": ["A", "B"]}}
+    },
+    "required": ["call_id", "choices"],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": ["items"],
+ "additionalProperties": false
+}

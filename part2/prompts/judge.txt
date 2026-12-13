@@ -1,0 +1,10 @@
+Do not use any tool except the structured output tool; everything you need is below.
+
+Each numbered pair below holds two descriptions, A and B. Each was written by someone who read a different sample of text excerpts and described what makes a hidden unit of a language model fire on a marked token. A description has a main job and sometimes further jobs, each with the number of excerpts it covered. Judge each pair on its own and decide how the two meanings relate:
+- same: A and B describe the same thing, possibly in different words.
+- subcase: one describes a narrower case of what the other describes.
+- related_distinct: the meanings are related but distinct (for example the same topic in different roles, or neighbouring topics).
+- unrelated: the meanings are different.
+Compare the main jobs first; use the further jobs and their counts only to choose between neighbouring answers.
+
+Return one item per pair, in the order given, with pair_id copied exactly.

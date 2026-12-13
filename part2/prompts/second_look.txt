@@ -1,0 +1,7 @@
+Do not use any tool except the structured output tool; everything you need is below.
+
+Below are numbered text excerpts from one hidden unit of a language model; the unit fires strongly on the token marked [[like this]] in each. The symbol ⏎ stands for a line break. A first reader described the excerpts with several jobs and assigned each excerpt to one of them, as listed after the excerpts.
+
+Take a second look. Is there one specific shared pattern that explains every job, and so every excerpt? Consider the marked token itself, its spelling and form, its meaning and role, the context before it, and what follows the marked token (the unit may respond to what comes next). A vague pattern (such as "common words" or "parts of text") does not count.
+
+Return call_id copied exactly; reconciled: "yes" only if one specific pattern explains every job, otherwise "no"; and pattern: the shared pattern in at most 30 words (if "no", the closest candidate you considered).

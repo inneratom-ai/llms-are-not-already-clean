@@ -1,0 +1,20 @@
+{
+ "type": "object",
+ "properties": {
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "call_id": {"type": "string"},
+     "reconciled": {"type": "string", "enum": ["yes", "no"]},
+     "pattern": {"type": "string"}
+    },
+    "required": ["call_id", "reconciled", "pattern"],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": ["items"],
+ "additionalProperties": false
+}
